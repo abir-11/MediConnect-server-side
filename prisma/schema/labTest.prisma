@@ -1,0 +1,18 @@
+/// The price and report delivery time one lab offers for one test.
+model LabTest {
+  id            String   @id @default(uuid())
+  labId         String
+  testId        String
+  price         Int
+  deliveryHours Int
+  isAvailable   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  lab  LabProfile @relation(fields: [labId], references: [id], onDelete: Cascade)
+  test Test       @relation(fields: [testId], references: [id], onDelete: Cascade)
+
+  @@unique([labId, testId])
+  @@index([testId, price])
+  @@map("lab_tests")
+}

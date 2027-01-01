@@ -1,0 +1,14 @@
+/// A question from the contact page, or a request for a new password.
+model SupportMessage {
+  id        String        @id @default(uuid())
+  topic     SupportTopic  @default(QUESTION)
+  name      String
+  email     String
+  phone     String?
+  message   String
+  status    SupportStatus @default(OPEN)
+  createdAt DateTime      @default(now())
+
+  @@index([status, createdAt])
+  @@map("support_messages")
+}

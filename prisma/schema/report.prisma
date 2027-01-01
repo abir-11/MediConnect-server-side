@@ -1,0 +1,14 @@
+model Report {
+  id          String   @id @default(uuid())
+  bookingId   String   @unique
+  fileUrl     String?
+  remarks     String?
+  signedBy    String
+  publishedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  booking Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  results ReportResult[]
+
+  @@map("reports")
+}

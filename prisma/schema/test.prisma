@@ -1,0 +1,22 @@
+/// Master test catalogue, managed by the admin. Labs set their own price in LabTest.
+model Test {
+  id           String   @id @default(uuid())
+  categoryId   String
+  name         String   @unique
+  description  String
+  sampleType   String   @default("Blood")
+  /// 0 means no fasting is needed.
+  fastingHours Int      @default(0)
+  preparation  String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  category     TestCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  labTests     LabTest[]
+  packageItems PackageItem[]
+  bookingItems BookingItem[]
+
+  @@index([categoryId])
+  @@map("tests")
+}

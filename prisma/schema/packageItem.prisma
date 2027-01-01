@@ -1,0 +1,10 @@
+model PackageItem {
+  packageId String
+  testId    String
+
+  package HealthPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  test    Test          @relation(fields: [testId], references: [id], onDelete: Cascade)
+
+  @@id([packageId, testId])
+  @@map("package_items")
+}

@@ -1,0 +1,19 @@
+model HealthPackage {
+  id            String   @id @default(uuid())
+  labId         String
+  name          String
+  description   String
+  price         Int
+  originalPrice Int
+  deliveryHours Int
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  lab          LabProfile    @relation(fields: [labId], references: [id], onDelete: Cascade)
+  items        PackageItem[]
+  bookingItems BookingItem[]
+
+  @@unique([labId, name])
+  @@map("health_packages")
+}

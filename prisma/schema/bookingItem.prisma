@@ -1,0 +1,17 @@
+/// Name and price are copied at booking time so later edits never change old invoices.
+model BookingItem {
+  id            String  @id @default(uuid())
+  bookingId     String
+  testId        String?
+  packageId     String?
+  name          String
+  price         Int
+  originalPrice Int
+
+  booking Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  test    Test?          @relation(fields: [testId], references: [id], onDelete: SetNull)
+  package HealthPackage? @relation(fields: [packageId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId])
+  @@map("booking_items")
+}

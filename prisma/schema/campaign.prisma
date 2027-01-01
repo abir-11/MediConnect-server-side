@@ -1,0 +1,16 @@
+model Campaign {
+  id          String           @id @default(uuid())
+  createdById String
+  title       String
+  body        String
+  imageUrl    String?
+  audience    CampaignAudience @default(ALL)
+  status      CampaignStatus   @default(SCHEDULED)
+  publishAt   DateTime
+  createdAt   DateTime         @default(now())
+
+  createdBy User @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([status, publishAt])
+  @@map("campaigns")
+}

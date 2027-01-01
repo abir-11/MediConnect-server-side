@@ -1,0 +1,74 @@
+enum Role {
+  ADMIN
+  LAB
+  COLLECTOR
+  PATIENT
+}
+
+enum UserStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  BANNED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  ASSIGNED
+  ON_THE_WAY
+  COLLECTED
+  RECEIVED
+  PROCESSING
+  REPORT_READY
+  FAILED
+  REJECTED
+  CANCELLED
+}
+
+enum FailureReason {
+  PATIENT_UNAVAILABLE
+  NOT_FASTING
+  WRONG_ADDRESS
+  PATIENT_REFUSED
+  OTHER
+}
+
+enum PaymentMethod {
+  ONLINE
+  CASH
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum CampaignAudience {
+  ALL
+  LAB
+  COLLECTOR
+  PATIENT
+}
+
+enum CampaignStatus {
+  SCHEDULED
+  PUBLISHED
+}
+
+enum SupportTopic {
+  QUESTION
+  PASSWORD_RESET
+}
+
+enum SupportStatus {
+  OPEN
+  RESOLVED
+}

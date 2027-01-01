@@ -1,0 +1,16 @@
+/// One row per physical tube/container. `code` is the unique sample ID on the label.
+model Sample {
+  id           String    @id @default(uuid())
+  code         String    @unique
+  bookingId    String
+  sampleType   String
+  collectedAt  DateTime  @default(now())
+  handedOverAt DateTime?
+  receivedBy   String?
+  receivedAt   DateTime?
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@map("samples")
+}

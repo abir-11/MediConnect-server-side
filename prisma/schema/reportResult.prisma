@@ -1,0 +1,16 @@
+model ReportResult {
+  id        String  @id @default(uuid())
+  reportId  String
+  position  Int
+  parameter String
+  /// Text, because results such as cultures are not numeric.
+  value     String
+  unit      String?
+  refLow    Float?
+  refHigh   Float?
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+  @@map("report_results")
+}

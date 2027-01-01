@@ -1,0 +1,15 @@
+model BookingStatusLog {
+  id        String        @id @default(uuid())
+  bookingId String
+  userId    String?
+  status    BookingStatus
+  note      String?
+  createdAt DateTime      @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId, createdAt])
+  @@index([status, createdAt])
+  @@map("booking_status_logs")
+}

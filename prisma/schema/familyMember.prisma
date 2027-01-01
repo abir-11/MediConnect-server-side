@@ -1,0 +1,20 @@
+model FamilyMember {
+  id           String   @id @default(uuid())
+  patientId    String
+  name         String
+  relationship String
+  birthDate    DateTime @db.Date
+  gender       Gender
+  phone        String?
+  notes        String?
+  /// Removed members stay in the table so old reports keep their name.
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  patient  User      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@index([patientId])
+  @@map("family_members")
+}

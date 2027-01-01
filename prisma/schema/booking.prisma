@@ -1,0 +1,46 @@
+model Booking {
+  id              String   @id @default(uuid())
+  code            String   @unique
+  patientId       String
+  /// Null means the booking is for the account holder.
+  familyMemberId  String?
+  labId           String
+  collectorId     String?
+  address         String
+  collectionDate  DateTime @db.Date
+  slot            String
+  instructions    String?
+  prescriptionUrl String?
+
+  subtotal         Int
+  discount         Int   @default(0)
+  collectionFee    Int
+  total            Int
+  commissionRate   Float
+  commissionAmount Int
+  promisedHours    Int
+
+  status        BookingStatus  @default(PENDING)
+  statusNote    String?
+  failureReason FailureReason?
+  failureImage  String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  patient      User               @relation("PatientBookings", fields: [patientId], references: [id], onDelete: Restrict)
+  collector    User?              @relation("CollectorBookings", fields: [collectorId], references: [id], onDelete: SetNull)
+  familyMember FamilyMember?      @relation(fields: [familyMemberId], references: [id], onDelete: Restrict)
+  lab          LabProfile         @relation(fields: [labId], references: [id], onDelete: Restrict)
+  items        BookingItem[]
+  logs         BookingStatusLog[]
+  samples      Sample[]
+  payment      Payment?
+  report       Report?
+  review       Review?
+
+  @@index([patientId, createdAt])
+  @@index([labId, status])
+  @@index([collectorId, status])
+  @@index([createdAt])
+  @@map("bookings")
+}

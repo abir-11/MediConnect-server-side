@@ -1,0 +1,12 @@
+model PatientProfile {
+  id        String    @id @default(uuid())
+  userId    String    @unique
+  birthDate DateTime? @db.Date
+  gender    Gender?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("patient_profiles")
+}
